@@ -1,26 +1,30 @@
-# Kexpense (Smart Expense OCR)
-> **Hệ thống Quản lý Chi tiêu Cá nhân thông minh ứng dụng Kiến trúc Hybrid OCR (Google Cloud Vision & Multimodal Gemini Flash)**
+# Kexpense — Smart Personal Expense Tracker (Hybrid OCR & Telegram Mini App)
+
+> **Hệ thống Quản lý Chi tiêu Cá nhân thông minh đa nền tảng: FastAPI + PostgreSQL 16 + Hybrid AI OCR (Google Cloud Vision & Gemini Flash) + Telegram Bot / Mini App + Next.js 15 Web Dashboard.**
 
 ---
 
-## 📖 Giới thiệu
-Kexpense là ứng dụng giúp tự động hóa 100% việc ghi chép chi tiêu từ hóa đơn bán lẻ, nhà hàng, siêu thị:
-* **Perception:** Nắn chỉnh góc chụp, khử mờ, tăng tương phản với OpenCV.
-* **Extraction:** Hybrid OCR kết hợp Google Cloud Vision (bóc tách bảng & regex siêu tốc) với Gemini 2.5 Flash (fallback thông minh & tự động gán danh mục).
-* **Application:** Giao diện Next.js 15 PWA cài trực tiếp trên điện thoại, hỗ trợ Split-view đối chiếu ảnh và Dashboard phân tích tài chính cá nhân.
+## 1. Điểm nhấn Kiến trúc
+- **Core Backend & Financial Engine:** FastAPI (Python 3.11 Async), SQLAlchemy 2.0 + PostgreSQL 16, tiền tệ số nguyên `BIGINT` (VND), thuật toán phân bổ chi phí món `Largest-Remainder` khớp tuyệt đối tổng hóa đơn có thuế/chiết khấu, cô lập dữ liệu đa người dùng.
+- **Hybrid AI OCR Pipeline:**
+  - *Tiền xử lý ảnh OpenCV Do-no-harm:* Tự động xoay EXIF, đọc ảnh HEIC, nắn nghiêng (`deskew`), nắn phối cảnh (`perspective`) và cân bằng tương phản (`CLAHE`).
+  - *Lõi sơ cấp (Google Cloud Vision):* Tốc độ < 2s, chi phí thấp, kết hợp bộ bóc tách bảng tiếng Việt & thẩm định toán học V1–V7.
+  - *Lõi dự phòng thông minh (Gemini Flash):* Structured JSON Output tự động cứu các hóa đơn nhăn/mờ/vỡ bảng và phân loại danh mục chi tiêu.
+- **Trải nghiệm Đa kênh (Omnichannel):**
+  1. **Telegram Bot & Telegram Mini App (`miniapp/`):** Nhắn nhanh `"ăn phở 50k"` hoặc chụp/gửi ảnh bill ngay trong Telegram, mở Mini App đối chiếu & xem tổng chi tháng tức thì không cần đăng ký mật khẩu.
+  2. **Web Dashboard (`frontend/` - Next.js 15):** Giao diện Split-view màn hình lớn highlight tọa độ món hàng trên ảnh, biểu đồ phân tích tài chính chuyên sâu và xuất báo cáo Excel `.xlsx` / CSV.
 
 ---
 
-## 🚀 Tài liệu Dự án
-* 📋 **Lộ trình & Đặc tả kỹ thuật:** [ROADMAP.md](ROADMAP.md)
-* 📐 **Kiến trúc hệ thống:** [docs/architecture.md](docs/architecture.md)
-* 🔒 **Chính sách quyền riêng tư & Dữ liệu:** [docs/privacy.md](docs/privacy.md)
-* 🛠️ **Sổ tay vận hành (Runbook):** [docs/runbook.md](docs/runbook.md)
-* 💡 **Các quyết định kiến trúc (ADR):** [docs/adr/](docs/adr/)
+## 2. Lộ trình Phát triển (6 Giai đoạn)
+1. **Phase 01:** Backend Base, Cấu hình, Error Envelope & Khung REST API (`FastAPI`)
+2. **Phase 02:** Cơ sở dữ liệu PostgreSQL 16, Dual-Auth (Telegram `initData` + JWT) & Bộ API Chi tiêu Nhập tay
+3. **Phase 03:** Tích hợp Lõi AI / Hybrid OCR Pipeline (OpenCV + Google Vision + Gemini Flash) & API `/ocr/scan`
+4. **Phase 04:** Telegram Bot Nhập Nhanh & Telegram Mini App (`Vite + React + TMA SDK`)
+5. **Phase 05:** Web Application & Dashboard Phân tích (`Next.js 15 + Tailwind + Recharts`)
+6. **Phase 06:** Bảo mật, Observability, Dockerization Toàn Hệ thống & CI/CD Pipeline
 
 ---
 
-## 🛠️ Quy chuẩn Kỹ thuật
-* **Git Workflow:** Xem [CONTRIBUTING.md](CONTRIBUTING.md)
-* **Bảo mật:** Xem [SECURITY.md](SECURITY.md)
-* **Lịch sử thay đổi:** Xem [CHANGELOG.md](CHANGELOG.md)
+## 3. Tài liệu Hướng dẫn
+- Quy chuẩn code & quy trình Git: [CONTRIBUTING.md](CONTRIBUTING.md)

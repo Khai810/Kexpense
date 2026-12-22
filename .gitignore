@@ -1,3 +1,6 @@
+# Reference archive (local only - never commit)
+temp/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
@@ -13,16 +16,17 @@ env/
 .env.local
 .env.*.local
 *.env
+!*.env.example
 
 # Credentials & Secrets
 credentials/*.json
-!credentials/google_key.json.example
+!credentials/*.example
 *.pem
 *.key
 *.cert
 gitleaks.report.json
 
-# Node & Frontend
+# Node, Mini App & Web Frontend
 node_modules/
 .next/
 out/
@@ -35,7 +39,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Database & Storage
+# Database & Local Storage
 data/uploads/*
 !data/uploads/.gitkeep
 data/samples/*
@@ -47,6 +51,9 @@ data/external/*
 
 # Testing & Coverage
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
 .coverage
 htmlcov/
 coverage/
@@ -63,7 +70,7 @@ test-results/
 *.swp
 *.swo
 
-# AI Agents & Skills
+# AI Agents, Local Skills & Roadmap
 .agents/
 .agent/
 _agents/
@@ -71,4 +78,3 @@ _agent/
 SKILL.md
 ROADMAP.md
 ROADMAP*.md
-
